@@ -1,0 +1,8 @@
+# The signed metadata holds the SHA-256 of each package, so repo_gpgcheck covers the packages too.
+[ward]
+name=Ward
+baseurl=https://ward-ai-hq.github.io/linux-packages/rpm
+enabled=1
+repo_gpgcheck=1
+gpgcheck=0
+gpgkey=https://ward-ai-hq.github.io/linux-packages/ward.asc
