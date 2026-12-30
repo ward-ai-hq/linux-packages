@@ -9,7 +9,7 @@ set -eu
 version=$1
 base=$2
 published=https://ward-ai-hq.github.io/linux-packages
-fetch() { case "$base" in file://*) cat "${base#file://}/$1" ;; *) curl -fsSL "$base/$1" ;; esac; }
+fetch() { case "$base" in file://*) cat "${base#file://}/$1" ;; *) curl -fsSL --connect-timeout 15 --max-time 60 "$base/$1" ;; esac; }
 
 if command -v apt-get > /dev/null; then
   mkdir -p /etc/apt/keyrings

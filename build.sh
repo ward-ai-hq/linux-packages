@@ -29,7 +29,7 @@ fi
 fetch() {
   for arch in x86_64 aarch64; do
     for file in "ward-linux-$arch.$1" "ward-linux-$arch.$1.sha256"; do
-      curl -fsSL --retry 3 -o "$2/$file" "https://github.com/RicardoRB/ward-ai/releases/download/v$version/$file"
+      curl -fsSL --connect-timeout 15 --max-time 60 --retry 3 -o "$2/$file" "https://github.com/RicardoRB/ward-ai/releases/download/v$version/$file"
     done
     (cd "$2" && sha256sum -c "ward-linux-$arch.$1.sha256" && rm "ward-linux-$arch.$1.sha256")
   done
