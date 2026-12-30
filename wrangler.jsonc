@@ -1,0 +1,8 @@
+{
+  "name": "ward-linux-packages",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "packages.ward-ai.dev", "custom_domain": true }],
+  "assets": { "directory": "./site", "html_handling": "none" }
+}

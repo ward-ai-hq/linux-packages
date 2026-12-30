@@ -8,7 +8,7 @@ set -eu
 [ $# -eq 2 ] || { echo "usage: $0 <version> <base URL>" >&2; exit 2; }
 version=$1
 base=$2
-published=https://ward-ai-hq.github.io/linux-packages
+published=https://packages.ward-ai.dev
 fetch() { case "$base" in file://*) cat "${base#file://}/$1" ;; *) curl -fsSL --connect-timeout 15 --max-time 60 "$base/$1" ;; esac; }
 
 if command -v apt-get > /dev/null; then

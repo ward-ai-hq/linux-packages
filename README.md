@@ -6,8 +6,8 @@ The signed apt and dnf repositories of [Ward](https://github.com/RicardoRB/ward-
 
 ```bash
 sudo install -d -m 0755 /etc/apt/keyrings
-sudo curl -fsSL -o /etc/apt/keyrings/ward.asc https://ward-ai-hq.github.io/linux-packages/ward.asc
-sudo curl -fsSL -o /etc/apt/sources.list.d/ward.sources https://ward-ai-hq.github.io/linux-packages/ward.sources
+sudo curl -fsSL -o /etc/apt/keyrings/ward.asc https://packages.ward-ai.dev/ward.asc
+sudo curl -fsSL -o /etc/apt/sources.list.d/ward.sources https://packages.ward-ai.dev/ward.sources
 sudo apt update
 sudo apt install ward
 ```
@@ -15,7 +15,7 @@ sudo apt install ward
 ## Fedora and RHEL
 
 ```bash
-sudo curl -fsSL -o /etc/yum.repos.d/ward.repo https://ward-ai-hq.github.io/linux-packages/ward.repo
+sudo curl -fsSL -o /etc/yum.repos.d/ward.repo https://packages.ward-ai.dev/ward.repo
 sudo dnf install ward
 ```
 
@@ -30,13 +30,16 @@ older packages are in the [releases](https://github.com/RicardoRB/ward-ai/releas
 
 ## Publish a release
 
-Run the **Publish** workflow with the version, after the release has its `.deb` and `.rpm` files:
+After the release has its `.deb` and `.rpm` files:
 
 ```bash
-gh workflow run publish.yml --repo ward-ai-hq/linux-packages -f version=0.14.0
+npx wrangler@4.177.0 login
+./publish.sh 0.14.0
 ```
 
-It downloads the packages, checks their SHA-256, signs the indexes with the `GPG_PRIVATE_KEY` secret of the
-`github-pages` environment, installs Ward from the result on four distributions, and deploys it to GitHub Pages.
-`ward.asc` is the public key. The build stops if the secret holds another one, because every user would have to
-trust the new key by hand.
+It downloads the packages, checks their SHA-256, signs the indexes, installs Ward from the result on four
+distributions, and deploys it to `packages.ward-ai.dev` on Cloudflare. It needs Docker, Node, and the private
+key in `~/.config/ward-ai/linux-packages-signing-key.asc` (or the file that `WARD_SIGNING_KEY` names).
+
+`ward.asc` is the public key. The build stops if the private key is another one, because every user would have
+to trust the new key by hand.
